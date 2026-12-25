@@ -47,7 +47,7 @@ def measure(cmd):
     return wall_s, rss_kb, proc.stdout.strip()
 
 h_wall, h_rss_kb, h_out = measure(["./build/edge_gate"])
-p_wall, p_rss_kb, p_out = measure(["python3", "scripts/bench_python.py"])
+p_wall, p_rss_kb, p_out = measure(["python3", "benchmarks/bench_python.py"])
 bin_kb = os.path.getsize("build/edge_gate") / 1024.0
 
 results = {
