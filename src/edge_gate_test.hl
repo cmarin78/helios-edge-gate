@@ -1,0 +1,34 @@
+// Property-based & unit tests proving zero panics on malformed JSON/auth inputs.
+fn test_malformed_json_never_panics() -> Boolean {
+    let bad_inputs = ["", "{", "{\"a\":", "null", "[[[", "\"}invalid"];
+    let i = 0;
+    while i < std::list::len(bad_inputs) {
+        let s = std::list::get(bad_inputs, i);
+        let valid = std::json::is_valid(s);
+        if valid && s != "null" {
+            return false;
+        }
+        i = i + 1;
+    }
+    return true;
+}
+
+fn test_auth_rejects_wrong_key() -> Boolean {
+    let gw = std::gateway::create() ?? 0;
+    let _r = std::gateway::route_add(gw, "GET", "/health", "health");
+    let _p = std::gateway::policy_add(gw, "t1", std::crypto::blake3("real-secret"), 10, 5, 1024, 100);
+    let ok_valid = std::gateway::auth_verify(gw, "t1", "real-secret");
+    let ok_wrong = std::gateway::auth_verify(gw, "t1", "wrong-secret");
+    let _c = std::gateway::close(gw);
+    return ok_valid && !ok_wrong;
+}
+
+fn prop_blake3_deterministic(seed: Integer) -> Boolean {
+    let msg = $"tenant-{seed}-payload";
+    return std::crypto::blake3(msg) == std::crypto::blake3(msg);
+}
+
+fn prop_constant_time_eq_reflexive(n: Integer) -> Boolean {
+    let token = $"tok-{n}";
+    return std::crypto::constant_time_eq(token, token);
+}

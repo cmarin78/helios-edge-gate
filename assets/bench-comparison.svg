@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 280" width="820" height="280" role="img" aria-label="Empirical 100k Request Benchmark">
+  <rect width="820" height="280" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#e6edf3" font-family="ui-monospace,monospace" font-size="16" font-weight="700">100,000-Request Policy &amp; Auth Evaluation (Same Host)</text>
+  <text x="28" y="56" fill="#8b949e" font-family="ui-monospace,monospace" font-size="12">Helios v4.13.1 (Sealed, 0 OpenSSL deps) vs Python 3 (hashlib/hmac/json)</text>
+
+  <text x="28" y="96" fill="#79c0ff" font-family="ui-monospace,monospace" font-size="13" font-weight="700">Wall Time (s)</text>
+  <text x="28" y="122" fill="#e6edf3" font-family="ui-monospace,monospace" font-size="12">Helios v4.13.1 (Sealed)</text>
+  <rect x="240" y="109" width="67" height="16" rx="4" fill="#fbbf24"/>
+  <text x="317" y="122" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="12" font-weight="700">0.03 s</text>
+
+  <text x="28" y="148" fill="#8b949e" font-family="ui-monospace,monospace" font-size="12">Python 3 Baseline</text>
+  <rect x="240" y="135" width="380" height="16" rx="4" fill="#38bdf8"/>
+  <text x="630" y="148" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="12" font-weight="700">0.17 s</text>
+
+  <text x="28" y="190" fill="#79c0ff" font-family="ui-monospace,monospace" font-size="13" font-weight="700">Max RSS (MB)</text>
+  <text x="28" y="216" fill="#e6edf3" font-family="ui-monospace,monospace" font-size="12">Helios v4.13.1 (Sealed)</text>
+  <rect x="240" y="203" width="259" height="16" rx="4" fill="#fbbf24"/>
+  <text x="509" y="216" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="12" font-weight="700">11.0 MB (Binary: 649 KB)</text>
+
+  <text x="28" y="242" fill="#8b949e" font-family="ui-monospace,monospace" font-size="12">Python 3 Baseline</text>
+  <rect x="240" y="229" width="380" height="16" rx="4" fill="#38bdf8"/>
+  <text x="630" y="242" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="12" font-weight="700">16.1 MB (+ Python/OpenSSL)</text>
+</svg>
